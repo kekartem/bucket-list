@@ -301,7 +301,10 @@ export function renderHello() {
   if (!el || !S.me) return;
   const u = M.users[S.me], o = M.users[other()];
   const mine = M.list.filter(p => p.author === S.me).length, theirs = M.list.filter(p => p.author === other()).length;
-  el.innerHTML = `<h1>Привет, <span style="color:${u.color}">${esc(u.name)}</span></h1>
+  const heading = S.me === 'rada'
+    ? `Привет, <span style="color:${u.color}">${esc(u.name)}</span>,<br><span style="color:${o.color}">${esc(o.name)}</span> тебя любит`
+    : `Привет, <span style="color:${u.color}">${esc(u.name)}</span>`;
+  el.innerHTML = `<h1>${heading}</h1>
     <p>Выбирай авантюру в списке — камера сама до неё долетит. Или придумай новую.</p>
     <div class="stats"><span style="--c:${u.color}">${mine} от тебя</span><span style="--c:${o.color}">${theirs} от ${esc(o.gen)}</span></div>
     <p class="small">Это тоже доска: сюда можно клеить записки друг другу, фотки — что угодно.</p>`;
