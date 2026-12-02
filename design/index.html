@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Бакет-лист · прототип</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;700&family=Unbounded:wght@400;700&family=Comfortaa:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="proto.css">
+</head>
+<body>
+  <!-- Вход: общий пароль (один раз на устройстве) → «Кто ты?» -->
+  <section id="login" class="screen" hidden>
+    <div class="login-card" id="step-pw">
+      <h1>Бакет-лист</h1>
+      <p class="muted">Пароль от нашего списка</p>
+      <form class="pw-form" id="pw-form" autocomplete="on">
+        <input class="field" id="pw" type="password" placeholder="Пароль" autocomplete="current-password">
+        <button class="btn primary" type="submit">Войти</button>
+      </form>
+      <p class="hint">Вводится один раз на устройстве. В прототипе подойдёт любой.</p>
+    </div>
+    <div class="login-card" id="step-who" hidden>
+      <h1>Кто ты?</h1>
+      <p class="muted">Твоим цветом подсвечиваются планы, которые добавил ты</p>
+      <div class="who">
+        <button class="who-btn" data-user="artem"><span class="ava">А</span>Артём</button>
+        <button class="who-btn" data-user="rada"><span class="ava">Р</span>Рада</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <aside id="sidebar">
+      <header class="sb-head">
+        <button class="logo" id="home" title="К приветствию">Бакет-лист</button>
+        <button class="icon-btn" id="sb-collapse" title="Скрыть список" aria-label="Скрыть список"></button>
+        <button class="icon-btn" id="sb-close" aria-label="Закрыть список"></button>
+      </header>
+      <nav class="plans" id="plans" aria-label="Планы"></nav>
+      <button class="new-plan" id="new-plan">+ Новый план</button>
+      <footer class="me" id="me"></footer>
+    </aside>
+    <div id="backdrop"></div>
+
+    <main id="board">
+      <div id="world"></div>
+      <div id="overlay"></div>
+      <div class="ui topbar" id="topbar">
+        <button class="icon-btn" id="menu-btn" aria-label="Список планов"></button>
+        <i class="cur-dot" id="cur-dot"></i><span class="cur" id="cur"></span>
+      </div>
+      <div class="ui badge" id="badge"></div>
+      <div class="ui history" id="history"></div>
+      <div class="ui toolbar" id="tools"></div>
+      <div class="ui zoom" id="zoom"></div>
+      <div class="ui ctx" id="ctx" hidden></div>
+      <div class="ui toast" id="toast" role="status"></div>
+    </main>
+  </div>
+
+  <div class="pop" id="pop" hidden></div>
+  <div class="modal" id="modal" hidden></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <script src="proto.js"></script>
+</body>
+</html>

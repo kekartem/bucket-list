@@ -1,0 +1,48 @@
+{
+  "name": "bucket-list",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Бакет-лист на двоих: список планов и одна общая доска с правкой в реальном времени",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,cyan \"tsx watch --experimental-sqlite --no-warnings=ExperimentalWarning server/index.ts\" \"vite\"",
+    "build": "vite build",
+    "start": "tsx --experimental-sqlite --no-warnings=ExperimentalWarning server/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "restore": "tsx --experimental-sqlite --no-warnings=ExperimentalWarning server/restore.ts"
+  },
+  "dependencies": {
+    "@hocuspocus/provider": "^4.9.0",
+    "@hocuspocus/server": "^4.9.0",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-collaboration": "^3.35.1",
+    "@tiptap/extension-collaboration-caret": "^3.35.1",
+    "@tiptap/extension-text-style": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "@tiptap/y-tiptap": "^3.3.1",
+    "express": "^5.3.0",
+    "fractional-indexing": "^4.0.0",
+    "heic2any": "^0.0.4",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "vite": "^8.4.1",
+    "ws": "^8.23.1",
+    "y-indexeddb": "^9.0.12",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2"
+  }
+}
